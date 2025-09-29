@@ -20,14 +20,14 @@ contract TestERC721 is ERC721, Ownable {
         _baseTokenURI = baseTokenURI;
     }
 
-    function mint(address to) external onlyOwner returns (uint256) {
+    function mint(address to) external returns (uint256) {
         _tokenIds++;
         uint256 newTokenId = _tokenIds;
         _mint(to, newTokenId);
         return newTokenId;
     }
 
-    function mintBatch(address to, uint256 count) external onlyOwner returns (uint256[] memory) {
+    function mintBatch(address to, uint256 count) external returns (uint256[] memory) {
         uint256[] memory tokenIds = new uint256[](count);
         for (uint256 i = 0; i < count; i++) {
             _tokenIds++;

@@ -23,7 +23,7 @@ contract TestERC1155 is ERC1155, Ownable {
         uint256 id,
         uint256 amount,
         bytes memory data
-    ) external onlyOwner {
+    ) external  {
         _mint(to, id, amount, data);
     }
 
@@ -32,7 +32,7 @@ contract TestERC1155 is ERC1155, Ownable {
         uint256[] memory ids,
         uint256[] memory amounts,
         bytes memory data
-    ) external onlyOwner {
+    ) external  {
         _mintBatch(to, ids, amounts, data);
     }
 
